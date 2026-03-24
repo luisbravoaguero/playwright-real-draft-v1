@@ -1,7 +1,7 @@
 package com.mapfre.test.stepdefinitions.poliza.sctr;
 
 import com.mapfre.playwright.pageobjects.poliza.PolizaPage;
-import com.mapfre.playwright.pageobjects.poliza.sctr.DocumentosSctrPage;
+import com.mapfre.playwright.pageobjects.poliza.sctr.consultaDocumento.DocumentosSctrPage;
 import com.mapfre.playwright.pageobjects.poliza.sctr.PolizaSctrPage;
 import com.mapfre.reporting.ExtentEvidence;
 import com.mapfre.test.hooks.PageProvider;

@@ -2,7 +2,6 @@ package com.mapfre.playwright.pageobjects.poliza.transporte;
 
 import com.mapfre.asserts.ElementAsserts;
 import com.mapfre.exceptions.AssertExceptions;
-import com.mapfre.models.RegistroFechaSCTR;
 import com.mapfre.models.RegistroFechaTransporte;
 import com.mapfre.playwright.pageobjects.BasePage;
 import com.mapfre.utils.DateUtils;
@@ -11,9 +10,7 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.WaitForSelectorState;
-
 import java.time.LocalDateTime;
-import java.util.regex.Pattern;
 
 public class ConsultaDocumentoTransportePage extends BasePage {
     private final Locator title;

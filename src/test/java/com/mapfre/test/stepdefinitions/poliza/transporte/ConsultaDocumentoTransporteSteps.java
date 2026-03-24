@@ -1,8 +1,6 @@
 package com.mapfre.test.stepdefinitions.poliza.transporte;
 
 import com.mapfre.playwright.pageobjects.poliza.PolizaPage;
-import com.mapfre.playwright.pageobjects.poliza.sctr.DocumentosSctrPage;
-import com.mapfre.playwright.pageobjects.poliza.sctr.PolizaSctrPage;
 import com.mapfre.playwright.pageobjects.poliza.transporte.ConsultaDocumentoTransportePage;
 import com.mapfre.playwright.pageobjects.poliza.transporte.MenuPrincipalTransportePage;
 import com.mapfre.test.hooks.PageProvider;

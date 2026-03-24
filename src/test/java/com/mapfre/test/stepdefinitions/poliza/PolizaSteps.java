@@ -3,7 +3,6 @@ package com.mapfre.test.stepdefinitions.poliza;
 import com.mapfre.playwright.pageobjects.HomePage;
 import com.mapfre.playwright.pageobjects.poliza.PolizaPage;
 import com.mapfre.test.hooks.PageProvider;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 

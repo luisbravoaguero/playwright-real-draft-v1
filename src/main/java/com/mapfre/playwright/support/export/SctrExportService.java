@@ -1,10 +1,9 @@
-package com.mapfre.support.export;
+package com.mapfre.playwright.support.export;
 
 import com.mapfre.models.SctrDocumento;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

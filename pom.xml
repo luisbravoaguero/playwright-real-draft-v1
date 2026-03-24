@@ -28,7 +28,6 @@
         <surefire.version>3.5.4</surefire.version>
 
         <dp.threads>1</dp.threads>
-
     </properties>
 
     <dependencies>
@@ -75,9 +74,9 @@
             <artifactId>extentreports</artifactId>
             <version>${extentreports.version}</version>
             <scope>test</scope>
-    </dependency>
+        </dependency>
 
-    <!-- Logging (SLF4J API + Simple binding) -->
+        <!-- Logging (SLF4J API + Simple binding) -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
@@ -108,6 +107,8 @@
             <artifactId>commons-lang3</artifactId>
             <version>${commons.lang3.version}</version>
         </dependency>
+
+        <!-- Apache POI -->
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi</artifactId>
@@ -156,7 +157,13 @@
                         </property>
                     </properties>
                 </configuration>
+            </plugin>
 
+            <!-- Exec: used by Jenkins pipeline to run the Extent JSON merge main (does not affect normal test runs) -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
             </plugin>
         </plugins>
     </build>

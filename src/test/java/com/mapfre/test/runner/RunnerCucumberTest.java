@@ -10,7 +10,7 @@ import org.testng.annotations.DataProvider;
                 "com.mapfre.test.stepdefinitions",
                 "com.mapfre.test.hooks"
         },
-        tags = "@consultadocumentoaccidenteporfecha",
+        tags = "@cotizacioncamposantonecesidadfutura",
         plugin = {
                 //"summary",
                 "html:target/cucumber-reports/cucumber.html",

@@ -3,8 +3,6 @@ package com.mapfre.test.stepdefinitions.poliza.accidentes;
 import com.mapfre.playwright.pageobjects.poliza.PolizaPage;
 import com.mapfre.playwright.pageobjects.poliza.accidentes.ConsultaDocumentoAccidentesPage;
 import com.mapfre.playwright.pageobjects.poliza.accidentes.MenuPrincipalAccidentesPage;
-import com.mapfre.playwright.pageobjects.poliza.transporte.ConsultaDocumentoTransportePage;
-import com.mapfre.playwright.pageobjects.poliza.transporte.MenuPrincipalTransportePage;
 import com.mapfre.test.hooks.PageProvider;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;

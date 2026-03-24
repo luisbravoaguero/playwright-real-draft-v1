@@ -1,11 +1,9 @@
 package com.mapfre.test.stepdefinitions.poliza.auto;
 
-import com.mapfre.playwright.pageobjects.poliza.auto.CotizacionGuardadaPage;
 import com.mapfre.playwright.pageobjects.poliza.auto.PolizaAutoPage;
 import com.mapfre.playwright.pageobjects.poliza.auto.emsion.CotizacionesAutoPage;
 import com.mapfre.playwright.pageobjects.poliza.auto.emsion.EmisionPolizaAutoNuevoPage;
 import com.mapfre.playwright.pageobjects.poliza.auto.emsion.PolizaEmitidaAutoPage;
-import com.mapfre.reporting.ExtentEvidence;
 import com.mapfre.test.hooks.PageProvider;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;

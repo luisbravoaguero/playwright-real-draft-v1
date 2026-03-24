@@ -1,14 +1,10 @@
 package com.mapfre.test.stepdefinitions;
 
-import com.mapfre.config.EnvironmentConfig;
-import com.mapfre.playwright.driver.DriverManager;
 import com.mapfre.playwright.pageobjects.BasePage;
 import com.mapfre.playwright.pageobjects.HomePage;
 import com.mapfre.playwright.pageobjects.LoginPage;
 import com.mapfre.test.hooks.PageProvider;
 import io.cucumber.java.en.*;
-import io.cucumber.java.es.Cuando;
-import io.cucumber.java.es.Dado;
 
 public class LoginSteps {
     private final BasePage basePage;

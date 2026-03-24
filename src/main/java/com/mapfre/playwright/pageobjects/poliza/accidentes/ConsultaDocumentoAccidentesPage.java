@@ -3,7 +3,6 @@ package com.mapfre.playwright.pageobjects.poliza.accidentes;
 import com.mapfre.asserts.ElementAsserts;
 import com.mapfre.exceptions.AssertExceptions;
 import com.mapfre.models.RegistroFechaAccidentes;
-import com.mapfre.models.RegistroFechaTransporte;
 import com.mapfre.playwright.pageobjects.BasePage;
 import com.mapfre.utils.DateUtils;
 import com.mapfre.utils.waits.FirstAppearanceRace;

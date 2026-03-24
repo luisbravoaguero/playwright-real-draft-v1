@@ -246,13 +246,13 @@ public class EmitirSctrPeriodoRegularPage extends BasePage {
 
     public void fillFormDatosDelRiesgoSeccionMapfrePension(String numeroTrabajadores, String importePlanilla) {
         fillAndSync(numeroTrabajadores(pensionSeccion),numeroTrabajadores);
-        fillForceTextAndBlurSync(importePlanillaPension(),(importePlanilla));
+        fillAndBlurSync(importePlanillaPension(),(importePlanilla));
         closeSwalIfVisible(5000);
 
     }
     public void fillFormDatosDelRiesgoSeccionMapfreSalud(String numeroTrabajadores, String importePlanilla) {
-        fillForceTextAndBlurSync(numeroTrabajadores(saludSeccion),numeroTrabajadores);
-        fillForceTextAndBlurSync(importePlanillaSalud(),importePlanilla);
+        fillAndBlurSync(numeroTrabajadores(saludSeccion),numeroTrabajadores);
+        fillAndBlurSync(importePlanillaSalud(),importePlanilla);
         closeSwalIfVisible(2500);
         clickAndSync(siguienteButton);
     }
@@ -261,11 +261,6 @@ public class EmitirSctrPeriodoRegularPage extends BasePage {
     public void fillFormDatosDeLosAsegurados(Path filePath) {
         planillaAseguradosInput.setInputFiles(filePath);
         ElementAsserts.assertContainsText(planillaAseguradosLoadedLabel,"VOLVER A SUBIR PLANILLA","Planilla no se ha cargado");
-        //clickAndSync(procesarExcelButton);
-        //closeIfPresentButton(modalDescargarObservacionesButton,5000);
-        //ElementAsserts.assertVisible(emitirPolizaButton, "Boton Emitir Póliza debe ser visible");
-        //clickAndSync(emitirPolizaButton);
-        System.out.println("debug");
     }
 
     public void processAndAssertEmisionSuccess(long timeoutMs, long quietMs){

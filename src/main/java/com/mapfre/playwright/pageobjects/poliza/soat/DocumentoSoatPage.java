@@ -1,5 +1,5 @@
-
 package com.mapfre.playwright.pageobjects.poliza.soat;
+
 import com.mapfre.exceptions.FrameworkException;
 import com.mapfre.utils.DownloadVsErrorRace;
 import com.mapfre.asserts.ElementAsserts;
@@ -9,10 +9,7 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.SelectOption;
-
 import java.util.regex.Pattern;
-
-import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class DocumentoSoatPage extends BasePage {
     private final Locator title;
@@ -93,12 +90,13 @@ public class DocumentoSoatPage extends BasePage {
         // SUCCESS: continue
     }
 
-    public void downloadPdfOrThrow() {
 
+    public void clickAccionesButton() {
         accionesButton.click();
         ElementAsserts.assertVisible(overlayContainer,"El elemento que contiene al boton descargar PDF debe ser visible");
         ElementAsserts.assertVisible(descargarPdfItem,"El boton descargar PDF debe ser visible");
-        // 2) Race: UI error vs download completion
+    }
+    public void downloadPdfOrThrow() {
         DownloadVsErrorRace.Result r = DownloadVsErrorRace.race(
                 page,
                 descargarPdfItem::click,

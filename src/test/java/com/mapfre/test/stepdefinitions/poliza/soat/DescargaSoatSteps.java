@@ -39,12 +39,12 @@ public class DescargaSoatSteps {
 
     @And("en la pagina Documentos SOAT seleccionamos la opcion descargar pdf de la poliza mostrada")
     public void enLaPaginaDocumentosSOATSeleccionamosLaOpcionDescargarPdfDeLaPolizaMostrada() {
-        documentoSoatPage.downloadPdfOrThrow();
-        //documentoSoatPage.descargarPdf_Inicia();
+        documentoSoatPage.clickAccionesButton();
     }
 
     @Then("visualiza la poliza descargada en pdf")
     public void visualizaLaPolizaDescargadaEnPdf() {
+        documentoSoatPage.downloadPdfOrThrow();
     }
 
 }

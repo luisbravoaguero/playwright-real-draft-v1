@@ -4,7 +4,6 @@ import com.aventstack.extentreports.MediaEntityBuilder;
 import com.mapfre.reporting.ArtifactSink;
 import com.mapfre.reporting.ExtentReportManager;
 import io.cucumber.java.Scenario;
-
 import java.util.Base64;
 
 public class CucumberExtentArtifactSink implements ArtifactSink {

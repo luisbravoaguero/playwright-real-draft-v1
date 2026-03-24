@@ -7,7 +7,6 @@ import com.mapfre.test.hooks.PageProvider;
 import com.mapfre.utils.testdata.RandomData;
 import io.cucumber.java.en.And;
 import testdata.TemplateFactory;
-
 import java.io.IOException;
 import java.nio.file.Path;
 

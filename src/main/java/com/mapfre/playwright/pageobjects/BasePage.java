@@ -1,8 +1,6 @@
 package com.mapfre.playwright.pageobjects;
 
-import com.mapfre.asserts.ElementAsserts;
 import com.mapfre.config.EnvironmentConfig;
-import com.mapfre.exceptions.AssertExceptions;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.mapfre.utils.UiSync;
@@ -11,7 +9,6 @@ import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.SelectOption;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import com.microsoft.playwright.options.AriaRole;
-
 import java.util.regex.Pattern;
 
 public abstract class BasePage {
@@ -31,7 +28,6 @@ public abstract class BasePage {
         waitAppReady();
     }
 
-    // Use these helpers when an action triggers loading/spinners
     protected void clickAndSync(Locator locator) {
         locator.click();
         UiSync.waitForAppIdle(page);
@@ -46,13 +42,6 @@ public abstract class BasePage {
         UiSync.waitForAppIdle(page);
     }
 
-    protected void fillForceTextAndBlurSync(Locator locator, String value) {
-        locator.fill(value);
-        locator.blur();
-        //page.waitForTimeout(5000);
-        //locator.press("Tab");
-        UiSync.waitForAppIdle(page);
-    }
 
     protected void pressSequentiallyAndBlurSync(Locator locator, String value) {
         locator.pressSequentially(value);
@@ -65,29 +54,29 @@ public abstract class BasePage {
         UiSync.waitForAppIdle(page);
     }
 
-    protected void fillInputIfEmptyAndSync(Locator locator, String inputValue) {
+    protected void fillInputIfEmptyAndSync(Locator locator, String value) {
         if (isInputEmpty(locator)) {
-            locator.fill(inputValue);
+            locator.fill(value);
             UiSync.waitForAppIdle(page);
         }
     }
 
-    public void clearAndFill(Locator locator, String inputValue){
+    public void clearAndFill(Locator locator, String value){
         locator.fill("");
-        locator.fill(inputValue);
+        locator.fill(value);
          UiSync.waitForAppIdle(page);
     }
 
     protected void selectOptionIfEnabledAndSync(Locator locator, String option) {
-        if (!isInputDisabled(locator)) {
+        if (isInputEnabled(locator)) {
             locator.selectOption(option);
             UiSync.waitForAppIdle(page);
         }
     }
 
-    protected void fillInputIfEnabledAndSync(Locator locator, String inputValue) {
-        if (!isInputDisabled(locator)) {
-            locator.fill(inputValue);
+    protected void fillInputIfEnabledAndSync(Locator locator, String value) {
+        if (isInputEnabled(locator)) {
+            locator.fill(value);
             UiSync.waitForAppIdle(page);
         }
     }
@@ -103,19 +92,6 @@ public abstract class BasePage {
                 "}", date);
     }
 
-    protected void fillDynamicId(Locator idLocator, String idValue, Locator nameLocator) {
-        idLocator.fill(idValue);
-        idLocator.blur();
-        UiSync.waitForAppIdle(this.page);
-        if (ElementAsserts.isElementDisabled(nameLocator, 3000)) {
-            if (nameLocator.inputValue().isEmpty()) {
-                throw new AssertExceptions("ERROR: El campo se deshabilitó pero la base de datos no devolvió ningún nombre.");
-            }
-            System.out.println("ID existente: Usando datos de sistema para: " + nameLocator.inputValue());
-        } else {
-            nameLocator.fill("John Doe");
-        }
-    }
     public void setValueWithJsAndCommit(Locator input, String value) {
         UiSync.waitForAppIdle(page);
         input.evaluate(
@@ -129,25 +105,13 @@ public abstract class BasePage {
         );
         input.blur();
     }
-    public void validateOptionExists(Locator selectorLocator, String value) {
-        java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(
-                "^\\s*" + java.util.regex.Pattern.quote(value.trim()) + "\\s*$",
-                java.util.regex.Pattern.CASE_INSENSITIVE
-        );
-        Locator targetOption = selectorLocator.locator("option").filter(
-                new Locator.FilterOptions().setHasText(pattern)
-        );
-        ElementAsserts.assertVisible(targetOption, "La validación falló: La opción '" + value + "' no fue encontrada.");
-    }
 
-    protected void selectAndSync(Locator locator, String value) {
-        //validateOptionExists(locator,value);
-        locator.selectOption(value);
+    protected void selectAndSync(Locator locator, String option) {
+        locator.selectOption(option);
         UiSync.waitForAppIdle(page);
     }
 
     protected void selectIndexOptionAndSync(Locator locator, int index) {
-        //validateOptionExists(locator,value);
         locator.selectOption(new SelectOption().setIndex(index));
         UiSync.waitForAppIdle(page);
     }
@@ -209,56 +173,67 @@ public abstract class BasePage {
          * el locator desaparece mientras se evalúa), devolvemos false para no asumir que está
          * deshabilitado silenciosamente; esto evita falsos positivos que podrían bloquear flujos.
          */
+
+        // Preferimos la comprobación explícita de `isDisabled`
         try {
-            // Preferimos la comprobación explícita de `isDisabled`
-            try {
-                if (locator.isDisabled()) return true;
-            } catch (Exception ignored) {}
+            if (locator.isDisabled()) return true;
+        } catch (Exception ignored) {}
 
-            // Si no está marcado como "disabled", pero no está habilitado, lo tratamos como deshabilitado
-            try {
-                if (!locator.isEnabled()) return true;
-            } catch (Exception ignored) {}
+        // Si no está marcado como "disabled", pero no está habilitado, lo tratamos como deshabilitado
+        try {
+            if (!locator.isEnabled()) return true;
+        } catch (Exception ignored) {}
 
-            // Finalmente, si no es editable (por ejemplo readonly), consideramos que está deshabilitado
-            try {
-                if (!locator.isEditable()) return true;
-            } catch (Exception ignored) {}
+        // Finalmente, si no es editable (por ejemplo readonly), consideramos que está deshabilitado
+        try {
+            if (!locator.isEditable()) return true;
+        } catch (Exception ignored) {}
 
-            return false;
+        return false;
+    }
+
+    // Positivo: implementación completa para comprobar que un input está realmente habilitado y editable.
+    // No es un wrapper: devolvemos true sólo si podemos confirmar que el elemento es visible, enabled
+    // y editable. En caso de excepciones devolvemos false (conservador) para no permitir acciones sobre
+    // elementos cuya disponibilidad no haya sido verificada.
+    protected boolean isInputEnabled(Locator locator) {
+        try {
+            // Asegurar que el locator está presente y visible
+            locator.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+            UiSync.waitForAppIdle(page);
+
+            // Si explícitamente está marcado como disabled -> no está habilitado
+            try {
+                if (locator.isDisabled()) return false;
+            } catch (Exception ignored) {
+                // Si falla la comprobación, seguimos con otras verificaciones
+            }
+
+            // Si no está 'enabled' según Playwright -> no está habilitado
+            try {
+                if (!locator.isEnabled()) return false;
+            } catch (Exception ignored) {
+                // Si no pudimos consultar isEnabled, consideramos que no está garantizado
+                return false;
+            }
+
+            // Finalmente, comprobar si es editable (no readonly, acepta texto)
+            try {
+                if (!locator.isEditable()) return false;
+            } catch (Exception ignored) {
+                // Si no es aplicable (por ejemplo no es un input de texto) o falla la comprobación,
+                // conservadoramente devolvemos false para evitar escribir en elementos no verificados.
+                return false;
+            }
+
+            // Si llegamos aquí, el elemento aparenta estar visible, enabled y editable
+            return true;
         } catch (Exception e) {
-            // Si algo falla al evaluar el locator (p. ej. vida del DOM), no asumimos que está deshabilitado.
+            // En cualquier excepción inesperada devolvemos false (no confiamos en que esté habilitado)
             return false;
         }
     }
 
-    public void closeIfPresent(Locator modal, Locator closeButton, int appearTimeoutMs) {
-          try{
-            ElementAsserts.becomesVisible(modal,appearTimeoutMs);
-            closeButton.click();
-            ElementAsserts.becomesHidden(modal,appearTimeoutMs);
-            UiSync.waitForAppIdle(page);
-
-        } catch (AssertionError ignored) {
-            // Modal didn't appear within the small window — continue
-        } catch (RuntimeException ignored) {
-            // Covers page/frame/locator lifecycle changes — continue non-failing
-        }
-    }
-
-    public void closeIfPresentButton(Locator closeButton, int appearTimeoutMs) {
-        try{
-
-            closeButton.click();
-            ElementAsserts.becomesHidden(closeButton,appearTimeoutMs);
-            UiSync.waitForAppIdle(page);
-
-        } catch (AssertionError ignored) {
-            // Modal didn't appear within the small window — continue
-        } catch (RuntimeException ignored) {
-            // Covers page/frame/locator lifecycle changes — continue non-failing
-        }
-    }
 
     public void forceTypeTextOnce(Locator input) {
         UiSync.waitForAppIdle(page);

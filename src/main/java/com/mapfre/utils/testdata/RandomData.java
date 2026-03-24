@@ -1,6 +1,5 @@
 package com.mapfre.utils.testdata;
 
-import java.security.SecureRandom;
 import java.time.Instant;
 import java.util.Locale;
 import java.util.Random;

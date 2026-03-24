@@ -95,8 +95,8 @@ public class EmisionPolizaAutoNuevoPage extends BasePage {
 
     public void fillFormDatosDePoliza(String numero_placa){
         numeroPlacaInput.fill(numero_placa);
-        System.out.println("VehicleIdGenerator.generateVin(): "+VehicleIdGenerator.generateVin());
-        System.out.println("VehicleIdGenerator.generateEngineNumber(13): "+VehicleIdGenerator.generateEngineNumber(12));
+        //System.out.println("VehicleIdGenerator.generateVin(): "+VehicleIdGenerator.generateVin());
+        //System.out.println("VehicleIdGenerator.generateEngineNumber(13): "+VehicleIdGenerator.generateEngineNumber(12));
         numeroChasisInput.fill(VehicleIdGenerator.generateVin());
         numeroMotorInput.fill(VehicleIdGenerator.generateEngineNumber(12));
         selectIndexOptionAndSync(colorVehiculoSelect,2);
@@ -105,14 +105,6 @@ public class EmisionPolizaAutoNuevoPage extends BasePage {
 
     public void fillFormDatosDelContratanteSeccionDatosPrincipales(String nombreContratante, String apellidoPaterno, String apellidoMaterno, String fechaNacimiento, String sexo, String profesion) {
         waitAppReady();
-        /*if(ElementAsserts.isElementDisabled(nombreInput,3000)){
-            System.out.println("DESABILITADO: Numero de documento" + numeroDocumentoContratante.innerText() + " existe. Nombre mostrado en la web: " + nombreInput.inputValue());
-        }else {
-            System.out.println("HABILITADO: Numero de documento " + numeroDocumentoContratante.innerText() + " es nuevo. Completando nombre y apellidos: " + nombreContratante +" - "+ apellidoPaterno+" - "+apellidoMaterno);
-            fillAndSync(nombreInput, nombreContratante);
-            fillAndSync(apellidoPaternoInput, apellidoPaterno);
-            fillAndSync(apellidoMaternoInput, apellidoMaterno);
-        }*/
 
         fillInputIfEnabledAndSync(nombreInput,nombreContratante);
         fillInputIfEnabledAndSync(apellidoPaternoInput,apellidoPaterno);
@@ -128,7 +120,6 @@ public class EmisionPolizaAutoNuevoPage extends BasePage {
         Locator generoRadioButton = page.locator("oim-radio").filter(new Locator.FilterOptions().setHasText(sexo.trim()));
         generoRadioButton.click();
         profesionSelect.selectOption(new SelectOption().setIndex(1));
-        System.out.println("debug");
     }
 
     public void fillFormDatosDelContratanteSeccionDatosDelContacto(String numeroTelefonoCasa, String telefonoMovil, String correoElectronico, String departamento, String procinvia, String distrito, String tipoDeVia, String nombreDeVia) {
@@ -173,7 +164,6 @@ public class EmisionPolizaAutoNuevoPage extends BasePage {
         waitAppReady();
         scrollPageBy(0,1000);
         emitirPolizaButton.click();
-        System.out.println("debug - click emitirPolizaButton");
     }
 
     public void processAndAssertEmitirPolizaModalSuccess(long timeoutMs, long quietMs) {
