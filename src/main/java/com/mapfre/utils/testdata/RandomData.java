@@ -32,7 +32,7 @@ public final class RandomData {
         return String.valueOf(val);
     }
 
-    public static String idDocumentPeru(int startDigit, int digits) {
+    /*public static String idDocumentPeru(int startDigit, int digits) {
         if (digits <= 1) throw new IllegalArgumentException("Digits debe ser mayor a 1");
 
         long min = (long) Math.pow(10, digits - 2);
@@ -40,6 +40,29 @@ public final class RandomData {
         long randomPart = java.util.concurrent.ThreadLocalRandom.current().nextLong(min, max + 1);
 
         return startDigit + String.valueOf(randomPart);
+    }*/
+
+    public static String idDocumentPeru(Integer startDigit, int digits) {
+        if (digits <= 0) {
+            throw new IllegalArgumentException("Digits must be greater than 0");
+        }
+
+        // How many random digits we need
+        int randomDigits = (startDigit == null) ? digits : digits - 1;
+
+        if (randomDigits <= 0) {
+            throw new IllegalArgumentException("Invalid digit configuration");
+        }
+
+        long min = (long) Math.pow(10, randomDigits - 1);
+        long max = (long) Math.pow(10, randomDigits) - 1;
+
+        long randomPart = java.util.concurrent.ThreadLocalRandom.current()
+                .nextLong(min, max + 1);
+
+        return (startDigit == null)
+                ? String.valueOf(randomPart)
+                : startDigit + String.valueOf(randomPart);
     }
 
     public static String uuidShort() {

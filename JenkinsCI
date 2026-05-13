@@ -296,9 +296,9 @@ pipeline {
 
             sh """
               set -e
-              mvn -B -e -DskipTests test-compile
+              mvn -B -q -DskipTests test-compile
 
-              mvn -B -e -DskipTests exec:java \
+              mvn -B -q -DskipTests exec:java \
                 -Dexec.classpathScope=test \
                 -Dexec.mainClass=com.mapfre.reporting.ExtentJsonMergeMain \
                 -Dextent.merge.input="${env.EXTENT_ARCHIVES_DIR}" \

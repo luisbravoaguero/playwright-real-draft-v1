@@ -24,11 +24,6 @@ public class CotizacionAutoSteps {
         this.polizaPage = new PolizaPage(pageProvider.get());
         this.cotizacionGuardadaPage = new CotizacionGuardadaPage(pageProvider.get());
     }
-    @And("en la pagina Polizas selecciona la opcion Auto")
-    public void enLaPaginaPolizasSeleccionaLaOpcionAuto() {
-        polizaPage.assertLoaded();
-        polizaPage.clickAutoLink();
-    }
 
     @And("en la pagina Auto selecciona la opcion Cotizar poliza de Auto")
     public void enLaPaginaAutoSeleccionaLaOpcionCotizarPolizaDeAuto() {

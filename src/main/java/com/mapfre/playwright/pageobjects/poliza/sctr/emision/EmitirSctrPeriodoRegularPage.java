@@ -81,6 +81,7 @@ public class EmitirSctrPeriodoRegularPage extends BasePage {
     private final Locator planillaAseguradosInput;
     private final Locator planillaAseguradosLoadedLabel;
     private final Locator procesarExcelButton;
+    private final Locator resultadoMensajeErrorProcesarPlantilla;
     private final Locator emitirPolizaButton;
     private final Locator resultadoMensajeError;
     private final Locator mensajeDeExito;
@@ -165,6 +166,9 @@ public class EmitirSctrPeriodoRegularPage extends BasePage {
         this.planillaAseguradosInput = page.locator("input[type='file']#file-upload");
         this.planillaAseguradosLoadedLabel = page.locator("label[for='file-upload']");
         this.procesarExcelButton = page.getByText("Procesar");
+        this.resultadoMensajeErrorProcesarPlantilla = page.locator(".g-file-success-box ul.gErrorIco li");
+
+
         //this.emitirPolizaButton = page.getByLabel(Pattern.compile("^(Emitir Póliza|EMITIR PÓLIZA|EMITIR POLIZA|Emitir póliza)$"));
         this.emitirPolizaButton = page.locator("label").filter(new Locator.FilterOptions().setHasText(Pattern.compile("emitir", Pattern.CASE_INSENSITIVE)));
 
@@ -261,6 +265,29 @@ public class EmitirSctrPeriodoRegularPage extends BasePage {
     public void fillFormDatosDeLosAsegurados(Path filePath) {
         planillaAseguradosInput.setInputFiles(filePath);
         ElementAsserts.assertContainsText(planillaAseguradosLoadedLabel,"VOLVER A SUBIR PLANILLA","Planilla no se ha cargado");
+    }
+
+    public void processAndAssertValidarTramaSucess(long timeoutMs, long quietMs){
+        var result = FirstAppearanceRace.waitForFirst(
+                page,
+                procesarExcelButton::click,               // action (coloca null si la accion click fue realizada)
+                resultadoMensajeErrorProcesarPlantilla,
+                modalDescargarObservacionesButton,
+                null,       // coloca null si el mensaje del error esta en resultadoNoEncontradoMensaje
+                timeoutMs,
+                quietMs,                 // quietMs (stability)
+                150                      // pollMs
+        );
+
+        if (result.outcome() == FirstAppearanceRace.Outcome.ERROR) {
+            ElementAsserts.assertUIMessage("Proceso falló. UI error: " + resultadoMensajeErrorProcesarPlantilla.innerText()+ result.errorMessage()
+                    + " (después de " + result.elapsedMs() + " ms)");
+        }
+        if (result.outcome() == FirstAppearanceRace.Outcome.TIMEOUT) {
+            ElementAsserts.assertUIMessage("Error de timeout ni SUCCESS or ERROR encontrado, Apareció dentro de " + timeoutMs
+                    + " ms (después de" + result.elapsedMs() + " ms).");
+        }
+        // SUCCESS: continue
     }
 
     public void processAndAssertEmisionSuccess(long timeoutMs, long quietMs){

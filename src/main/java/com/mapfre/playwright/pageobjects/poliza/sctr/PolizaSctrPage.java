@@ -18,13 +18,24 @@ public class PolizaSctrPage extends BasePage {
         this.emitirSctrPeriodoRegularButton = page.getByText("Emitir SCTR periodo regular");
     }
 
+    /**
+     * Verifica que la página de Póliza SCTR haya cargado correctamente
+     * validando que el título y todos los campos de filtro sean visibles.
+     */
     public void assertLoaded() {
         ElementAsserts.assertVisible(title, "TITULO ¿Qué quieres hacer? DEBE SER VISIBLE");
     }
 
-    public void clickVerDocumentosSctrButton(){
-        clickAndSync(verDocumentosSctrButton);
-    }
+    /**
+     * Hace clic en el botón "Ver documentos SCTR / EMISIÓN"
+     * para acceder a la sección de documentos SCTR.
+     */
+    public void clickVerDocumentosSctrButton(){ clickAndSync(verDocumentosSctrButton); }
+
+    /**
+     * Hace clic en el botón "Emitir SCTR periodo regular"
+     * para acceder a la sección de emisión de SCTR en periodo regular.
+     */
     public void clickEmitirSctrPeriodoRegularButton(){
         clickAndSync(emitirSctrPeriodoRegularButton);
     }

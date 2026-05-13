@@ -4,7 +4,7 @@ import com.mapfre.exceptions.AssertExceptions;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.assertions.LocatorAssertions;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
-
+import java.util.regex.Pattern;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
     /**
@@ -123,4 +123,19 @@ public final class ElementAsserts {
     public static void assertUIMessage(String message) {
         throw new AssertExceptions(message);
     }
-}
+
+        public static void assertTextMatches(
+                Locator locator,
+                Pattern pattern,
+                String message
+        ) {
+            try {
+                assertThat(locator).hasText(pattern);
+            } catch (Exception | AssertionError e) {
+                throw new AssertExceptions(
+                        message + " - El texto de la UI no cumple el patrón esperado: " + pattern.pattern()
+                );
+            }
+        }
+
+    }

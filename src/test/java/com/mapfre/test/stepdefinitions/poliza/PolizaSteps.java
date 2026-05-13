@@ -3,29 +3,73 @@ package com.mapfre.test.stepdefinitions.poliza;
 import com.mapfre.playwright.pageobjects.HomePage;
 import com.mapfre.playwright.pageobjects.poliza.PolizaPage;
 import com.mapfre.test.hooks.PageProvider;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class PolizaSteps {
     private final PolizaPage polizaPage;
-    private final HomePage homePage;
     public PolizaSteps(PageProvider pageProvider) {
         this.polizaPage = new PolizaPage(pageProvider.get());
-        this.homePage = new HomePage(pageProvider.get());
-    }
-    @Then("I should see the poliza page")
-    public void iShouldSeeThePolizaPage() {
-        polizaPage.assertLoaded();
     }
 
-    @When("I enter to the SCTR sub module")
-    public void iEnterToTheSCTRSubModule() {
+    @And("en la pagina Polizas selecciona la opcion Accidentes")
+    public void enLaPaginaPolizasSeleccionaLaOpcionAccidentes() {
+        polizaPage.assertLoaded();
+        polizaPage.clickAccidentesLink();
+    }
+
+    @And("en la pagina Polizas selecciona la opcion Auto")
+    public void enLaPaginaPolizasSeleccionaLaOpcionAuto() {
+        polizaPage.assertLoaded();
+        polizaPage.clickAutoLink();
+    }
+
+    @And("en la pagina Polizas selecciona la opcion Camposanto")
+    public void enLaPaginaPolizasSeleccionaLaOpcionCamposanto() {
+        polizaPage.assertLoaded();
+        polizaPage.clickCampoSantoLink();
+    }
+
+    @And("en la pagina Polizas selecciona la opcion Decesos")
+    public void enLaPaginaPolizasSeleccionaLaOpcionDecesos() {
+        polizaPage.assertLoaded();
+        polizaPage.clickDecesosLink();
+    }
+
+    @And("en la pagina Polizas selecciona la opcion Sctr")
+    public void enLaPaginaPolizasSeleccionaLaOpcionSctr() {
+        polizaPage.assertLoaded();
         polizaPage.clickSctrLink();
     }
 
-    @When("desde la pagina Home selecciona el modulo Polizas")
-    public void desdeLaPaginaHomeSeleccionaElModuloPolizas() {
-        homePage.assertLoaded();
-        homePage.clickPolizaLink();
+    @And("en la pagina Polizas selecciona la opcion Soat")
+    public void enLaPaginaPolizasSeleccionaLaOpcionSoat() {
+        polizaPage.assertLoaded();
+        polizaPage.clickSoatLink();
+    }
+
+    @And("en la pagina Polizas selecciona la opcion Transporte")
+    public void enLaPaginaPolizasSeleccionaLaOpcionTransporte() {
+        polizaPage.assertLoaded();
+        polizaPage.clickTransporteLink();
+    }
+
+    @And("en la pagina Polizas selecciona la opcion Vida Ley")
+    public void enLaPaginaPolizasSeleccionaLaOpcionVidaLey() {
+        polizaPage.assertLoaded();
+        polizaPage.clickVidaLeyLink();
+    }
+
+    @And("en la pagina Polizas selecciona la opcion Riesgos Generales")
+    public void enLaPaginaPolizasSeleccionaLaOpcionRiesgosGenerales() {
+        polizaPage.assertLoaded();
+        polizaPage.clickRiesgosGeneralesLink();
+    }
+
+    @And("en la pagina Polizas selecciona la opcion FOLA")
+    public void enLaPaginaPolizasSeleccionaLaOpcionFOLA() {
+        polizaPage.assertLoaded();
+        polizaPage.clickFolaLink();
     }
 }

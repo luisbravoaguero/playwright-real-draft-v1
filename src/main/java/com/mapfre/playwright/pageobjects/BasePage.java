@@ -10,12 +10,16 @@ import com.microsoft.playwright.options.SelectOption;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import com.microsoft.playwright.options.AriaRole;
 import java.util.regex.Pattern;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public abstract class BasePage {
     protected final Page page;
+    protected final Logger log;
 
     protected BasePage(Page page) {
         this.page = page;
+        this.log = LoggerFactory.getLogger(this.getClass());
     }
 
     protected void waitAppReady() {
@@ -73,7 +77,12 @@ public abstract class BasePage {
             UiSync.waitForAppIdle(page);
         }
     }
-
+    public void selectIndexOptionIfEnabledAndSync(Locator locator, int index) {
+        if (isInputEnabled(locator)) {
+            locator.selectOption(new SelectOption().setIndex(index));
+            UiSync.waitForAppIdle(page);
+        }
+    }
     protected void fillInputIfEnabledAndSync(Locator locator, String value) {
         if (isInputEnabled(locator)) {
             locator.fill(value);
@@ -291,4 +300,10 @@ public abstract class BasePage {
         }
     }
 
+
+    protected boolean isFieldOptional(String valor) {
+        return valor == null ||
+                valor.isBlank() ||
+                valor.equalsIgnoreCase("OPCIONAL");
+    }
 }

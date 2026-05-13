@@ -6,13 +6,13 @@ Feature: Consulta de documentos del ramo sctr
     When desde la pagina Home selecciona el modulo Polizas
     And en la pagina Polizas selecciona la opcion Sctr
     And en la pagina Sctr selecciona la opcion Ver documentos sctr
-    And en la pagina Documentos SCTR ingresa la fecha de inicio "<fecha_inicio>"
+    And en la pagina Documentos SCTR ingresa la fecha de inicio "<fecha_inicio>" y fecha fin "<fecha_fin>"
     Then el sistema muestra los documentos sctr
     Examples:
-      |fecha_inicio|
-      |20/01/2026 |
+      |fecha_inicio|fecha_fin |
+      |20/01/2026  |25/01/2026|
 
-  @consultadocumentosctrpornumeropoliza @descargapdfconstancia @sprint4
+  @consultadocumentoydescargasctrpornumeropoliza @descargapdfconstancia @sprint4
   Scenario Outline: Descargar PDFs de bandeja de SCTR periodo regular
     Given el usuario accede a la pagina OIM con credenciales validas
     When desde la pagina Home selecciona el modulo Polizas
@@ -24,4 +24,4 @@ Feature: Consulta de documentos del ramo sctr
 
     Examples:
       |tipo_producto|numero_poliza|estado_poliza|fecha_inicio|fecha_fin |origen|
-      |Largo        |7012500005997|EMITIDA      |01/12/2025  |19/02/2026|EMISA |
+      |Largo        |7012600001826|EMITIDA      |19/03/2026  |20/03/2026|EMISA |

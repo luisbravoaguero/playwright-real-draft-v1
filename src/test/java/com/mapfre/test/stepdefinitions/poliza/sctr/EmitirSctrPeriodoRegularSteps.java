@@ -61,6 +61,7 @@ public class EmitirSctrPeriodoRegularSteps {
         System.out.println("template: "+template);
         emitirSctrPeriodoRegularPage.fillFormDatosDeLosAsegurados(template);
         ExtentEvidence.shot("Evidencia despues de llenar el formulario Datos de los asegurados");
+        emitirSctrPeriodoRegularPage.processAndAssertValidarTramaSucess(20_000,500);
         emitirSctrPeriodoRegularPage.processAndAssertEmisionSuccess(120_000,500);
     }
 }

@@ -71,8 +71,9 @@ public class DocumentosSctrPage extends BasePage {
     private final Locator reciboSaludDescargarButton;
     private final Locator polizaPensionDescargarButton;
     private final Locator polizaSaludDescargarButton;
-
-
+    private final Locator nroSolicitudInput;
+    private final Locator polizaInput;
+    private final Locator frecuenciaDeclaracionSelect;
     public DocumentosSctrPage(Page page) {
         super(page);
         this.title = page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Documentos SCTR"));
@@ -97,18 +98,24 @@ public class DocumentosSctrPage extends BasePage {
         this.reciboSaludDescargarButton = page.locator("ul.g-list.second-design:has(.item-label:has-text('Recibo de Salud'))   a:has-text('DESCARGAR')");
         this.polizaPensionDescargarButton = page.locator("ul.g-list.second-design:has(.item-label:has-text('Póliza de Pensión')) a:has-text('DESCARGAR')");
         this.polizaSaludDescargarButton = page.locator("ul.g-list.second-design:has(.item-label:has-text('Póliza de Salud'))   a:has-text('DESCARGAR')");
-
-
-
+        this.nroSolicitudInput = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Nro. Solicitud"));
+        this.polizaInput = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Póliza"));
+        this.frecuenciaDeclaracionSelect = page.getByLabel("Frecuencia de Declaración");
     }
 
     public void assertLoaded() {
         ElementAsserts.assertVisible(title, "TITULO Documentos SCTR DEBE SER VISIBLE");
+        ElementAsserts.assertVisible(nroSolicitudInput, "INPUT Nro. Solicitud DEBE SER VISIBLE");
+        ElementAsserts.assertVisible(polizaInput, "INPUT Póliza DEBE SER VISIBLE");
+        ElementAsserts.assertVisible(frecuenciaDeclaracionSelect, "SELECT Frecuencia de Declaración DEBE SER VISIBLE");
+        ElementAsserts.assertVisible(estadoSelect, "SELECT Estado DEBE SER VISIBLE");
+        ElementAsserts.assertVisible(origenSelect, "SELECT Origen DEBE SER VISIBLE");
     }
 
-    public void fillFormByDate(String fecha_inicio) {
+    public void fillFormByDate(String fecha_inicio, String fecha_fin) {
         scrollPageBy(0,10000);
         fillReadonlyDate(fechaInicioInput, fecha_inicio);
+        fillReadonlyDate(fechaFinInput, fecha_fin);
     }
 
     public void clickFiltrarButton() {

@@ -1,6 +1,5 @@
 package com.mapfre.test.stepdefinitions.poliza.accidentes;
 
-import com.mapfre.playwright.pageobjects.poliza.PolizaPage;
 import com.mapfre.playwright.pageobjects.poliza.accidentes.ConsultaDocumentoAccidentesPage;
 import com.mapfre.playwright.pageobjects.poliza.accidentes.MenuPrincipalAccidentesPage;
 import com.mapfre.test.hooks.PageProvider;
@@ -8,21 +7,13 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 
 public class ConsultaDocumentoAccidentesSteps {
-    private final PolizaPage polizaPage;
     private final MenuPrincipalAccidentesPage menuPrincipalAccidentesPage;
     private final ConsultaDocumentoAccidentesPage consultaDocumentoAccidentesPage;
 
 
     public ConsultaDocumentoAccidentesSteps(PageProvider pageProvider) {
-        this.polizaPage = new PolizaPage(pageProvider.get());
         this.menuPrincipalAccidentesPage = new MenuPrincipalAccidentesPage(pageProvider.get());
         this.consultaDocumentoAccidentesPage = new ConsultaDocumentoAccidentesPage(pageProvider.get());
-    }
-
-    @And("en la pagina Polizas selecciona la opcion Accidentes")
-    public void enLaPaginaPolizasSeleccionaLaOpcionAccidentes() {
-        polizaPage.assertLoaded();
-        polizaPage.clickAccidentesLink();
     }
 
     @And("en la pagina Accidentes selecciona la opcion Consulta Documentos de Accidentes")

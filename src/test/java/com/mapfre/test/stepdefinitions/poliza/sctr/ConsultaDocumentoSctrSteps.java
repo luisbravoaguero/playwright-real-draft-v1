@@ -1,6 +1,5 @@
 package com.mapfre.test.stepdefinitions.poliza.sctr;
 
-import com.mapfre.playwright.pageobjects.poliza.PolizaPage;
 import com.mapfre.playwright.pageobjects.poliza.sctr.consultaDocumento.DocumentosSctrPage;
 import com.mapfre.playwright.pageobjects.poliza.sctr.PolizaSctrPage;
 import com.mapfre.reporting.ExtentEvidence;
@@ -9,19 +8,12 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 
 public class ConsultaDocumentoSctrSteps {
-    private final PolizaPage polizaPage;
     private final PolizaSctrPage polizaSctrPage;
     private final DocumentosSctrPage documentosSctrPage;
 
     public ConsultaDocumentoSctrSteps(PageProvider pageProvider) {
-        this.polizaPage = new PolizaPage(pageProvider.get());
         this.polizaSctrPage = new PolizaSctrPage(pageProvider.get());
         this.documentosSctrPage = new DocumentosSctrPage(pageProvider.get());
-    }
-    @And("en la pagina Polizas selecciona la opcion Sctr")
-    public void enLaPaginaPolizasSeleccionaLaOpcionSctr() {
-        polizaPage.assertLoaded();
-        polizaPage.clickSctrLink();
     }
 
     @And("en la pagina Sctr selecciona la opcion Ver documentos sctr")
@@ -30,10 +22,10 @@ public class ConsultaDocumentoSctrSteps {
         polizaSctrPage.clickVerDocumentosSctrButton();
     }
 
-    @And("en la pagina Documentos SCTR ingresa la fecha de inicio {string}")
-    public void enLaPaginaDocumentosSCTRIngresaLaFechaDeInicio(String fecha_inicio) {
+    @And("en la pagina Documentos SCTR ingresa la fecha de inicio {string} y fecha fin {string}")
+    public void enLaPaginaDocumentosSCTRIngresaLaFechaDeInicioYFechaFin(String fecha_inicio, String fecha_fin) {
         documentosSctrPage.assertLoaded();
-        documentosSctrPage.fillFormByDate(fecha_inicio);
+        documentosSctrPage.fillFormByDate(fecha_inicio, fecha_fin);
         ExtentEvidence.shot("Evidencia despues de llenar el campo fecha de inicio en el formulario");
         documentosSctrPage.clickFiltrarButton();
         ExtentEvidence.shot("Evidencia despues de hacer click en el boton Filtrar en el formulario");

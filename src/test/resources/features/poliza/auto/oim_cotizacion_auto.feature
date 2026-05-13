@@ -1,6 +1,6 @@
 @regresion @auto
 Feature: Cotizacion de una poliza de auto
-  @cotizacionautousado @cotizacion @sprint1
+  @cotizacionautousadocondni @cotizacion @sprint1
   Scenario Outline: Cotizacion exitosa de una poliza de auto usado
     Given el usuario accede a la pagina OIM con credenciales validas
     When desde la pagina Home selecciona el modulo Polizas
@@ -17,7 +17,7 @@ Feature: Cotizacion de una poliza de auto
       |fcd389      | TOYOTA YARIS| 2020             | AUTOMOVIL    | DNI           |99762332| JOSE   | ROJAS      | COLCAS     | 19/08/1993       | EXTLUBA@MAPFRE.COM.PE| MASCULINO| LIMA         |LIMA       | COMAS    | DORADA / PREMIUM I | PARTICULAR|
 
 
-  @cotizacionautonuevo @cotizacion @sprint2
+  @cotizacionautonuevocondni @cotizacion @sprint2
   Scenario Outline: Cotizacion exitosa de una poliza de auto nuevo
     Given el usuario accede a la pagina OIM con credenciales validas
     When desde la pagina Home selecciona el modulo Polizas

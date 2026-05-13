@@ -1,6 +1,5 @@
 package com.mapfre.test.stepdefinitions.poliza.transporte;
 
-import com.mapfre.playwright.pageobjects.poliza.PolizaPage;
 import com.mapfre.playwright.pageobjects.poliza.transporte.ConsultaDocumentoTransportePage;
 import com.mapfre.playwright.pageobjects.poliza.transporte.MenuPrincipalTransportePage;
 import com.mapfre.test.hooks.PageProvider;
@@ -8,19 +7,12 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 
 public class ConsultaDocumentoTransporteSteps {
-    private final PolizaPage polizaPage;
     private final MenuPrincipalTransportePage menuPrincipalTransportePage;
     private final ConsultaDocumentoTransportePage consultaDocumentoTransportePage;
 
     public ConsultaDocumentoTransporteSteps(PageProvider pageProvider) {
-        this.polizaPage = new PolizaPage(pageProvider.get());
         this.menuPrincipalTransportePage = new MenuPrincipalTransportePage(pageProvider.get());
         this.consultaDocumentoTransportePage = new ConsultaDocumentoTransportePage(pageProvider.get());
-    }
-    @And("en la pagina Polizas selecciona la opcion Transporte")
-    public void enLaPaginaPolizasSeleccionaLaOpcionTransporte() {
-        polizaPage.assertLoaded();
-        polizaPage.clickTransporteLink();
     }
 
     @And("en la pagina Transporte selecciona la opcion Consulta Documentos de Transporte")

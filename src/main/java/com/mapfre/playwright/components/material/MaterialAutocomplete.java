@@ -344,4 +344,104 @@ public final class MaterialAutocomplete {
     private void log(String msg) {
         if (debug) System.out.println(msg);
     }
+    public AttemptKind selectAndValidateNotEmpty(String valorExacto, long timeoutMs, long quietMs) {
+        Objects.requireNonNull(valorExacto, "valorExacto");
+        lastAttempt = AttemptKind.FAILED;
+
+        Locator input = ensureMatInputLocator();
+        typeAndOpenPanel(input, valorExacto);
+
+        Locator panel = getMaterialPanelFromInput(input, (int) timeoutMs);
+        Locator target = findOptionSmart(panel, valorExacto);
+
+        // Intento 1: click
+        target.scrollIntoViewIfNeeded();
+        try {
+            target.click();
+        } catch (Exception e) {
+            target.click(new Locator.ClickOptions().setForce(true));
+        }
+
+        waitUntilPanelHidden(panel, 1500, 100);
+        if (isPanelVisible(panel)) {
+            input.press("Enter");
+            waitUntilPanelHidden(panel, 2000, 100);
+        }
+
+        input = ensureMatInputLocator();
+        input.press("Tab");
+
+        if (waitUntilInputHasAnyValue(input, 1500, 100, quietMs)) {
+            lastAttempt = AttemptKind.CLICK;
+            return lastAttempt;
+        }
+
+        // Intento 2: hover + enter
+        typeAndOpenPanel(input, valorExacto);
+        panel = getMaterialPanelFromInput(input, (int) timeoutMs);
+        target = findOptionSmart(panel, valorExacto);
+
+        target.scrollIntoViewIfNeeded();
+        target.hover();
+        input.focus();
+        input.press("Enter");
+
+        waitUntilPanelHidden(panel, 2000, 100);
+
+        input = ensureMatInputLocator();
+        input.press("Tab");
+
+        if (waitUntilInputHasAnyValue(input, 1500, 100, quietMs)) {
+            lastAttempt = AttemptKind.HOVER_ENTER;
+            return lastAttempt;
+        }
+
+        // Intento 3: teclado
+        typeAndOpenPanel(input, valorExacto);
+        panel = getMaterialPanelFromInput(input, (int) timeoutMs);
+
+        boolean seleccionado = navigateAndSelectByKeyboard(input, panel, valorExacto);
+        if (!seleccionado) {
+            lastAttempt = AttemptKind.FAILED;
+            throw new RuntimeException("No se pudo seleccionar por teclado la opción '" + valorExacto + "'.");
+        }
+
+        input = ensureMatInputLocator();
+        input.press("Tab");
+
+        if (!waitUntilInputHasAnyValue(input, 1500, 100, quietMs)) {
+            lastAttempt = AttemptKind.FAILED;
+            throw new AssertionError("Se seleccionó la opción, pero el campo quedó vacío.");
+        }
+
+        lastAttempt = AttemptKind.KEYBOARD;
+        return lastAttempt;
+    }
+    private boolean waitUntilInputHasAnyValue(Locator input, long timeoutMs, long intervalMs, long quietMs) {
+        long start = System.currentTimeMillis();
+
+        while (System.currentTimeMillis() - start < timeoutMs) {
+            try {
+                String val = normalize(input.inputValue());
+                if (!val.isBlank()) {
+                    if (quietMs <= 0) return true;
+
+                    long stableStart = System.currentTimeMillis();
+                    while (System.currentTimeMillis() - stableStart < quietMs) {
+                        String v2 = normalize(input.inputValue());
+                        if (v2.isBlank()) return false;
+                        page.waitForTimeout(Math.max(50, intervalMs));
+                    }
+                    return true;
+                }
+            } catch (Exception ignored) {}
+            page.waitForTimeout(intervalMs);
+        }
+
+        try {
+            return !normalize(input.inputValue()).isBlank();
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }

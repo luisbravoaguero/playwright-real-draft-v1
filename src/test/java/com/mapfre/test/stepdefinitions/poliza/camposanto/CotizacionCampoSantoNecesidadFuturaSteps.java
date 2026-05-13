@@ -1,6 +1,5 @@
 package com.mapfre.test.stepdefinitions.poliza.camposanto;
 
-import com.mapfre.playwright.pageobjects.poliza.PolizaPage;
 import com.mapfre.playwright.pageobjects.poliza.camposanto.cotizacion.CotizacionCampoSantoNecesidadFuturaPage;
 import com.mapfre.playwright.pageobjects.poliza.camposanto.cotizacion.ResumenCotizacionNecesidadFuturaPage;
 import com.mapfre.playwright.pageobjects.poliza.camposanto.MenuPrincipalCampoSantoPage;
@@ -11,22 +10,15 @@ import io.cucumber.java.en.Then;
 
 public class CotizacionCampoSantoNecesidadFuturaSteps {
     private final CotizacionCampoSantoNecesidadFuturaPage cotizacionCampoSantoNecesidadFuturaPage;
-    private final PolizaPage polizaPage;
     private final ResumenCotizacionNecesidadFuturaPage resumenCotizacionNecesidadFuturaPage;
     private final MenuPrincipalCampoSantoPage menuPrincipalCampoSantoPage;
 
     public CotizacionCampoSantoNecesidadFuturaSteps(PageProvider pageProvider) {
         this.cotizacionCampoSantoNecesidadFuturaPage = new CotizacionCampoSantoNecesidadFuturaPage(pageProvider.get());
-        this.polizaPage = new PolizaPage(pageProvider.get());
         this.resumenCotizacionNecesidadFuturaPage = new ResumenCotizacionNecesidadFuturaPage(pageProvider.get());
         this.menuPrincipalCampoSantoPage = new MenuPrincipalCampoSantoPage(pageProvider.get());
     }
-    @And("en la pagina Polizas selecciona la opcion Camposanto")
-    public void enLaPaginaPolizasSeleccionaLaOpcionCamposanto() {
-        polizaPage.assertLoaded();
-        polizaPage.clickCampoSantoLink();
 
-    }
     @And("en la pagina Camposanto selecciona la opcion Cotizar contrato")
     public void enLaPaginaCamposantoSeleccionaLaOpcionCotizarContrato() {
         menuPrincipalCampoSantoPage.clickCotizarContratoButton();

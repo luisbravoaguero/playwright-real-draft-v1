@@ -1,6 +1,5 @@
 package com.mapfre.test.stepdefinitions.poliza.soat;
 
-import com.mapfre.playwright.pageobjects.poliza.PolizaPage;
 import com.mapfre.playwright.pageobjects.poliza.soat.DocumentoSoatPage;
 import com.mapfre.playwright.pageobjects.poliza.soat.PolizaSoatPage;
 import com.mapfre.test.hooks.PageProvider;
@@ -8,20 +7,12 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 
 public class DescargaSoatSteps {
-    private final PolizaPage polizaPage;
     private final PolizaSoatPage polizaSoatPage;
     private final DocumentoSoatPage documentoSoatPage;
 
     public DescargaSoatSteps(PageProvider pageProvider) {
-        this.polizaPage = new PolizaPage(pageProvider.get());
         this.polizaSoatPage = new PolizaSoatPage(pageProvider.get());
         this.documentoSoatPage = new DocumentoSoatPage(pageProvider.get());
-    }
-
-    @And("en la pagina Polizas selecciona la opcion Soat")
-    public void enLaPaginaPolizasSeleccionaLaOpcionSoat() {
-        polizaPage.assertLoaded();
-        polizaPage.clickSoatLink();
     }
 
     @And("en la pagina Soat selecciona la opcion Consulta documentos de Soat")

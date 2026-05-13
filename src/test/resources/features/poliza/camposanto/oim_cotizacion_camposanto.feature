@@ -1,6 +1,6 @@
 @regresion @camposanto
 Feature: Cotizacion de una poliza de auto
-  @cotizacioncamposanto @cotizacioncamposantonecesidadfutura @sprint4
+  @cotizacioncamposanto @cotizacioncamposantonecesidadfuturacondni @sprint4
   Scenario Outline: Cotizacion camposanto con necesidad futura al contado de un cliente con DNI que existe en BD y califica con exito
     Given el usuario accede a la pagina OIM con credenciales validas
     When desde la pagina Home selecciona el modulo Polizas
