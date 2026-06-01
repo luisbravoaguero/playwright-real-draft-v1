@@ -1,5 +1,6 @@
 package com.mapfre.test.hooks;
 
+import com.mapfre.api.ApiRequestManager;
 import com.mapfre.playwright.driver.DriverFactory;
 import com.mapfre.playwright.driver.DriverManager;
 import com.mapfre.reporting.ArtifactSinks;
@@ -22,8 +23,13 @@ public class Hooks {
         // Sink for Checkpoint.capture(...)
         ArtifactSinks.set(new CucumberExtentArtifactSink(scenario));
 
-        // Driver
-        DriverFactory.init();
+        boolean apiOnlyScenario = isApiOnlyScenario(scenario);
+        scenarioContext.put("apiOnlyScenario", apiOnlyScenario);
+
+        // Driver: solo los escenarios API-only evitan navegador; los escenarios web pueden preparar datos por API.
+        if (!apiOnlyScenario) {
+            DriverFactory.init();
+        }
 
         // Ensure Extent test exists for this thread (plugin may have created it already)
         try {
@@ -38,7 +44,10 @@ public class Hooks {
 
     @AfterStep
     public void afterStep(Scenario scenario) {
-        // Cucumber report screenshot after each step (as you requested)
+        // Cucumber report screenshot after each UI step (API-only scenarios do not create pages).
+        if (Boolean.TRUE.equals(scenarioContext.get("apiOnlyScenario"))) {
+            return;
+        }
         try {
             String base64 = com.mapfre.utils.ScreenshotUtils.screenshotBase64();
             byte[] screenshotBytes = java.util.Base64.getDecoder().decode(base64);
@@ -52,19 +61,27 @@ public class Hooks {
     public void afterScenario(Scenario scenario) {
         try {
             if (scenario.isFailed()) {
-                // Keep Cucumber failure screenshot if you want
-                try {
-                    String base64 = com.mapfre.utils.ScreenshotUtils.screenshotBase64();
-                    scenario.attach(java.util.Base64.getDecoder().decode(base64), "image/png", "failure-screenshot");
-                } catch (Exception ignored) {}
+                // Keep Cucumber failure screenshot for UI scenarios.
+                if (!Boolean.TRUE.equals(scenarioContext.get("apiOnlyScenario"))) {
+                    try {
+                        String base64 = com.mapfre.utils.ScreenshotUtils.screenshotBase64();
+                        scenario.attach(java.util.Base64.getDecoder().decode(base64), "image/png", "failure-screenshot");
+                    } catch (Exception ignored) {}
+                }
                 ReportLogger.fail("Scenario failed: " + scenario.getName());
             } else {
                 ReportLogger.pass("Scenario passed: " + scenario.getName());
             }
         } finally {
+            ApiRequestManager.cleanup();
             DriverManager.cleanup();
             ArtifactSinks.clear();
             ExtentReportManager.clearTest();
         }
+    }
+
+    private boolean isApiOnlyScenario(Scenario scenario) {
+        return scenario.getSourceTagNames().contains("@apiOnly")
+                || scenario.getSourceTagNames().contains("@api-only");
     }
 }
